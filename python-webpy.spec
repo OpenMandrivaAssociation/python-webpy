@@ -61,7 +61,7 @@ cp -a web.py-%{version} python2
 %endif
 
 cd web.py-%{version}
-%patch0 -p1 -b .py3~
+%patch 0 -p1 -b .py3~
 
 %build
 cd web.py-%{version}
