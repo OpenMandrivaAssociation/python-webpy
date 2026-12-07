@@ -1,6 +1,5 @@
 %global pkgname webpy
 %global srcname web.py
-%bcond_without python2
 
 Name:		python-%{pkgname}
 Version:	0.37
@@ -37,28 +36,12 @@ web.py is a web framework for python that is as simple as it is
 powerful. web.py is in the public domain; you can use it for whatever
 purpose with absolutely no restrictions. 
 
-%if %{with python2}
-%package -n python2-%{pkgname}
-Summary:	A simple web framework for Python
-Group:		Development/Python
-BuildRequires:	pkgconfig(python2)
-
-%description -n python2-%{pkgname}
-web.py is a web framework for python that is as simple as it is
-powerful. web.py is in the public domain; you can use it for whatever
-purpose with absolutely no restrictions. 
-%endif
-
 %prep
 %setup -qcn web.py-%{version}
 
 chmod 0755 web.py-%{version}/web/wsgiserver/ssl_builtin.py
 chmod 0755 web.py-%{version}/web/wsgiserver/ssl_pyopenssl.py
 chmod 0755 web.py-%{version}/web/wsgiserver/__init__.py
-
-%if %{with python2}
-cp -a web.py-%{version} python2
-%endif
 
 cd web.py-%{version}
 %patch 0 -p1 -b .py3~
@@ -67,26 +50,11 @@ cd web.py-%{version}
 cd web.py-%{version}
 %{__python} setup.py build
 
-%if %{with python2}
-cd ../python2
-%{__python2} setup.py build
-%endif
-
 %install
 cd web.py-%{version}
 %{__python} setup.py install -O1 --skip-build --root %{buildroot}
-
-%if %{with python2}
-cd ../python2
-%{__python2} setup.py install -O1 --skip-build --root %{buildroot}
-%endif
 
 %files
 %doc web.py-%{version}/PKG-INFO
 %{python_sitelib}/web
 %{python_sitelib}/%{srcname}-%{version}-py?.?.egg-info
-
-%files -n python2-%{pkgname}
-%doc python2/PKG-INFO
-%{python2_sitelib}/web
-%{python2_sitelib}/%{srcname}-%{version}-py?.?.egg-info
